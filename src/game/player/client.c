@@ -206,8 +206,6 @@ SP_info_player_start(edict_t *self)
 		self->think = SP_CreateCoopSpots;
 		self->nextthink = level.time + FRAMETIME;
 	}
-
-	corrupt_pointer = self;
 }
 
 /*

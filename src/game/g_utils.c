@@ -29,8 +29,7 @@
 #define MAXCHOICES 8
 
 #ifdef TEMPORALCORTEX
-edict_t* corrupt_pointer;
-int g_bspcount;
+short g_bspcount;
 #endif
 
 void

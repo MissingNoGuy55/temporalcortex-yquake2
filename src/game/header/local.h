@@ -839,6 +839,11 @@ void G_RunEntity(edict_t *ent);
 
 /* g_main.c */
 void SaveClientData(void);
+#ifdef TEMPORALCORTEX
+short NumLoadedBSPs(void);
+void ChangeTimePeriod_Server(short bspnum);
+void ChangeTimePeriod_Ent(edict_t *ent, short bspnum);
+#endif
 
 /* g_chase.c */
 void UpdateChaseCam(edict_t *ent);
@@ -1161,8 +1166,7 @@ struct edict_s
 };
 
 #ifdef TEMPORALCORTEX
-extern edict_t* corrupt_pointer;
-extern int g_bspcount;
+extern short g_bspcount;
 #endif
 
 /*

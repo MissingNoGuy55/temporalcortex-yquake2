@@ -108,6 +108,23 @@ ShutdownGame(void)
 	gi.FreeTags(TAG_GAME);
 }
 
+#ifdef TEMPORALCORTEX
+short NumLoadedBSPs(void)
+{
+	return globals.num_loaded_bsps;
+}
+
+void ChangeTimePeriod_Server(short bspnum)
+{
+	globals.current_bsp_index = bspnum;
+}
+
+void ChangeTimePeriod_Ent(edict_t *ent, short bspnum)
+{
+	ent->bspnum = bspnum;
+}
+#endif
+
 /*
  * Returns a pointer to the structure
  * with all entry points and global
@@ -148,6 +165,10 @@ GetGameAPI(const game_import_t *import)
 	globals.worldmodel_indices[0] = 0;
 	globals.worldmodel_indices[1] = 0;
 	globals.worldmodel_indices[2] = 0;
+
+	globals.ChangeTimePeriod_Server = ChangeTimePeriod_Server;
+	globals.ChangeTimePeriod_Ent = ChangeTimePeriod_Ent;
+	globals.NumLoadedBSPs = NumLoadedBSPs;
 #endif
 
 	/* Initalize the PRNG */
