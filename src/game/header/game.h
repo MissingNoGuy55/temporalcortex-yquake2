@@ -191,6 +191,10 @@ typedef struct
 	void (*AddCommandString)(const char *text);
 
 	void (*DebugGraph)(float value, int color);
+
+#ifdef TEMPORALCORTEX
+	short (*CurrentBSPIndex)(void);
+#endif
 } game_import_t;
 
 /* functions exported by the game subsystem */
@@ -255,7 +259,7 @@ typedef struct
 	short num_loaded_bsps;
 
 	void	(*ChangeTimePeriod_Server)(short bspnum);
-	void	(*ChangeTimePeriod_Ent)(edict_t *ent, short bspnum);
+	void	(*ChangeTimePeriod_Entity)(edict_t *ent, short bspnum);
 	short	(*NumLoadedBSPs)(void);
 #endif
 } game_export_t;

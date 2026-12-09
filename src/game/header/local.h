@@ -565,7 +565,7 @@ extern cvar_t *g_quick_weap;
 extern cvar_t *g_swap_speed;
 
 #ifdef TEMPORALCORTEX
-#define world (&g_edicts[globals.current_bsp_index])
+#define world (&g_edicts[globals.worldmodel_indices[globals.current_bsp_index]])
 #else
 #define world (&g_edicts[0])
 #endif
@@ -842,7 +842,7 @@ void SaveClientData(void);
 #ifdef TEMPORALCORTEX
 short NumLoadedBSPs(void);
 void ChangeTimePeriod_Server(short bspnum);
-void ChangeTimePeriod_Ent(edict_t *ent, short bspnum);
+void ChangeTimePeriod_Entity(edict_t *ent, short bspnum);
 #endif
 
 /* g_chase.c */
@@ -1041,6 +1041,10 @@ struct edict_s
 	int clipmask;
 	edict_t *owner;
 
+#ifdef TEMPORALCORTEX
+	short	bspnum;
+#endif
+
 	/* DO NOT MODIFY ANYTHING ABOVE THIS, THE SERVER */
 	/* EXPECTS THE FIELDS IN THAT ORDER! */
 
@@ -1159,10 +1163,6 @@ struct edict_s
 	/* common data blocks */
 	moveinfo_t moveinfo;
 	monsterinfo_t monsterinfo;
-
-#ifdef TEMPORALCORTEX
-	short	bspnum;
-#endif
 };
 
 #ifdef TEMPORALCORTEX

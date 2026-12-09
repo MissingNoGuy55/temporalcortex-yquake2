@@ -119,7 +119,7 @@ void ChangeTimePeriod_Server(short bspnum)
 	globals.current_bsp_index = bspnum;
 }
 
-void ChangeTimePeriod_Ent(edict_t *ent, short bspnum)
+void ChangeTimePeriod_Entity(edict_t *ent, short bspnum)
 {
 	ent->bspnum = bspnum;
 }
@@ -159,7 +159,7 @@ GetGameAPI(const game_import_t *import)
 	globals.edict_size = sizeof(edict_t);
 
 #ifdef TEMPORALCORTEX
-	globals.num_loaded_bsps = 0;
+	globals.num_loaded_bsps = gi.CurrentBSPIndex();
 	globals.current_bsp_index = 0;
 
 	globals.worldmodel_indices[0] = 0;
@@ -167,7 +167,7 @@ GetGameAPI(const game_import_t *import)
 	globals.worldmodel_indices[2] = 0;
 
 	globals.ChangeTimePeriod_Server = ChangeTimePeriod_Server;
-	globals.ChangeTimePeriod_Ent = ChangeTimePeriod_Ent;
+	globals.ChangeTimePeriod_Entity = ChangeTimePeriod_Entity;
 	globals.NumLoadedBSPs = NumLoadedBSPs;
 #endif
 
@@ -481,6 +481,10 @@ G_RunFrame(void)
 		return;
 	}
 
+#ifdef TEMPORALCORTEX
+	globals.current_bsp_index = gi.CurrentBSPIndex();
+#endif
+
 	/* treat each object in turn
 	   even the world gets a chance
 	   to think */
@@ -488,7 +492,11 @@ G_RunFrame(void)
 
 	for (i = 0; i < globals.num_edicts; i++, ent++)
 	{
+#ifdef TEMPORALCORTEX
+		if (!ent->inuse || ent->bspnum != globals.current_bsp_index)
+#else
 		if (!ent->inuse)
+#endif
 		{
 			continue;
 		}
