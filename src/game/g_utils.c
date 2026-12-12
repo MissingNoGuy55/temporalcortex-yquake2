@@ -658,6 +658,13 @@ G_TouchTriggers(edict_t *ent)
 		return;
 	}
 
+#ifdef TEMPORALCORTEX
+	if (ent->bspnum != globals.current_bsp_index)
+	{
+		return;
+	}
+#endif
+
 	/* dead things don't activate triggers! */
 	if ((ent->client || (ent->svflags & SVF_MONSTER)) && (ent->health <= 0))
 	{
