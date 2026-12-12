@@ -493,7 +493,16 @@ G_RunFrame(void)
 	for (i = 0; i < globals.num_edicts; i++, ent++)
 	{
 #ifdef TEMPORALCORTEX
-		if (!ent->inuse || ent->bspnum != globals.current_bsp_index)
+		if (ent->bspnum != globals.current_bsp_index && ent->s.number >= globals.num_loaded_bsps)
+		{
+			gi.unlinkentity(ent);
+			continue;
+		}
+		else if (ent->bspnum == globals.current_bsp_index && ent->s.number >= globals.num_loaded_bsps)
+		{
+			gi.linkentity(ent);
+		}
+		else if (!ent->inuse)
 #else
 		if (!ent->inuse)
 #endif
