@@ -76,6 +76,12 @@ G_Find(edict_t *from, int fieldofs, const char *match)
 		{
 			continue;
 		}
+#ifdef TEMPORALCORTEX
+		if (from->bspnum != globals.current_bsp_index)
+		{
+			continue;
+		}
+#endif
 
 		s = *(char **)((byte *)from + fieldofs);
 
