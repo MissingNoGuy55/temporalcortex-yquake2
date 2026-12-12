@@ -1511,6 +1511,13 @@ Touch_DoorTrigger(edict_t *self, edict_t *other, const cplane_t *plane /* unused
 		return;
 	}
 
+#ifdef TEMPORALCORTEX
+	if (other->bspnum != self->bspnum)
+	{
+		return;
+	}
+#endif
+
 	if (!(other->svflags & SVF_MONSTER) && (!other->client))
 	{
 		return;
