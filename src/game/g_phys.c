@@ -1317,7 +1317,11 @@ SV_Physics_Step(edict_t *ent)
 void
 G_RunEntity(edict_t *ent)
 {
+#ifdef TEMPORALCORTEX
+	if (!ent || ent->bspnum != globals.current_bsp_index)
+#else
 	if (!ent)
+#endif
 	{
 		return;
 	}
