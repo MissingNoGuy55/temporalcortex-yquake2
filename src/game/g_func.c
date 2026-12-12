@@ -1640,6 +1640,9 @@ Think_SpawnDoorTrigger(edict_t *ent)
 	other->solid = SOLID_TRIGGER;
 	other->movetype = MOVETYPE_NONE;
 	other->touch = Touch_DoorTrigger;
+#ifdef TEMPORALCORTEX
+	other->bspnum = ent->bspnum;
+#endif
 	gi.linkentity(other);
 
 	if (ent->spawnflags & DOOR_START_OPEN)
